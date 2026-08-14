@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gayatri Pande — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700;800;900&family=Parisienne&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#f4ede3;
+    --cream-soft:#eee3d4;
+    --maroon:#5f1b22;
+    --maroon-deep:#4a1219;
+    --ink:#2c211d;
+    --ink-soft:#6b5c53;
+    --ring:#e7cfc1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 40px;}
+  @media (max-width:680px){.wrap{padding:0 20px;}}
+
+  /* ===== header bar ===== */
+  header{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:34px 0 20px;
+    font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
+  }
+  header .line{flex:1;height:1px;background:var(--ink-soft);margin:0 22px;opacity:.4;}
+  header .spark{color:var(--maroon);margin-right:8px;}
+
+  /* ===== masthead ===== */
+  .masthead{position:relative;padding-bottom:10px;}
+  .big-title{
+    font-family:'Playfair Display',serif;
+    font-weight:900;
+    font-size:clamp(72px,15vw,168px);
+    line-height:.86;
+    color:var(--maroon);
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+    margin:0 0 6px 0;
+  }
+
+  .hero-row{
+    display:flex;
+    gap:40px;
+    align-items:flex-end;
+    position:relative;
+  }
+  .hero-copy{flex:1;min-width:260px;padding-bottom:18px;}
+  .tagline-script{
+    font-family:'Parisienne',cursive;
+    font-size:30px;
+    color:var(--maroon);
+    margin-bottom:6px;
+  }
+  .tagline{
+    font-family:'Playfair Display',serif;
+    font-weight:700;
+    font-size:clamp(26px,4vw,40px);
+    line-height:1.12;
+    color:var(--ink);
+    margin-bottom:20px;
+  }
+  .tagline .accent{color:var(--maroon);}
+  .hero-desc{
+    max-width:400px;
+    font-size:14px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin-bottom:26px;
+  }
+  .signature{
+    font-family:'Parisienne',cursive;
+    font-size:30px;
+    color:var(--maroon);
+    margin-bottom:2px;
+  }
+  .sign-role{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);}
+
+  /* portrait replaced with monogram badge — no fabricated photo */
+  .portrait-arch{
+    position:relative;
+    width:290px;
+    min-width:230px;
+    flex-shrink:0;
+  }
+  .arch{
+    width:100%;
+    aspect-ratio:3/4;
+    background:linear-gradient(160deg,#e9d6c8,#dcc2b0);
+    border-radius:160px 160px 12px 12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    box-shadow:0 18px 40px -18px rgba(74,18,25,.35);
+  }
+  .arch svg{width:56%;height:56%;}
+  .badge{
+    position:absolute;
+    right:-14px;
+    bottom:26px;
+    width:98px;height:98px;
+    background:var(--maroon);
+    border-radius:50%;
+    color:var(--cream);
+    display:flex;align-items:center;justify-content:center;
+    font-size:9px;letter-spacing:.08em;text-transform:uppercase;text-align:center;
+    padding:10px;
+    box-shadow:0 10px 24px -8px rgba(0,0,0,.4);
+  }
+  .badge span{display:block;transform:rotate(0deg);}
+  .badge .spark2{font-size:16px;margin-bottom:2px;}
+
+  hr.rule{border:none;border-top:1px solid var(--ink-soft);opacity:.35;margin:46px 0 40px;}
+
+  /* ===== selected works ===== */
+  .section-label{
+    text-align:center;
+    font-size:12px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:var(--ink);
+    margin-bottom:26px;
+  }
+  .section-label .spark{color:var(--maroon);margin:0 10px;}
+
+  .works-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+    margin-bottom:56px;
+  }
+  @media (max-width:760px){.works-grid{grid-template-columns:1fr;}}
+
+  .work-card{
+    border:1px solid var(--ring);
+    background:#fbf7f1;
+    padding:12px;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .work-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -18px rgba(74,18,25,.4);}
+
+  .work-thumb{
+    width:100%;
+    aspect-ratio:4/3.1;
+    background:linear-gradient(150deg,#2c211d,#4a1219 70%);
+    border-radius:2px;
+    margin-bottom:16px;
+    position:relative;
+    overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .work-thumb svg{width:44%;height:44%;opacity:.92;}
+  .work-thumb::after{
+    content:"";position:absolute;inset:0;
+    background:radial-gradient(circle at 30% 20%, rgba(255,255,255,.08), transparent 60%);
+  }
+
+  .work-meta{padding:2px 8px 14px;}
+  .work-num-row{
+    display:flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:10px;
+  }
+  .work-num-row .num{font-family:'Playfair Display',serif;font-weight:700;color:var(--ink);font-size:13px;}
+  .work-num-row .tag{color:var(--maroon);font-weight:600;}
+  .work-meta h3{
+    font-family:'Playfair Display',serif;font-weight:700;font-size:19px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    color:var(--ink);margin-bottom:6px;
+  }
+  .work-meta h3 .arrow{
+    width:28px;height:28px;flex-shrink:0;border-radius:50%;border:1px solid var(--maroon);
+    display:flex;align-items:center;justify-content:center;color:var(--maroon);font-size:14px;
+    transition:.25s;
+  }
+  .work-card:hover .arrow{background:var(--maroon);color:var(--cream);}
+  .work-meta p{font-size:12.5px;color:var(--ink-soft);line-height:1.5;}
+
+  /* ===== process + services ===== */
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1.15fr;
+    gap:50px;
+    margin-bottom:60px;
+  }
+  @media (max-width:760px){.two-col{grid-template-columns:1fr;}}
+
+  .col-h{
+    font-family:'Playfair Display',serif;font-weight:700;font-size:15px;
+    letter-spacing:.08em;text-transform:uppercase;margin-bottom:26px;color:var(--ink);
+  }
+
+  .process-list{position:relative;padding-left:0;}
+  .p-item{display:flex;gap:18px;margin-bottom:26px;position:relative;}
+  .p-item:last-child{margin-bottom:0;}
+  .p-num{
+    width:44px;height:44px;border-radius:50%;flex-shrink:0;
+    background:#e9d3c6;color:var(--maroon);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Playfair Display',serif;font-weight:700;font-size:15px;
+  }
+  .p-text h4{font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px;color:var(--ink);}
+  .p-text p{font-size:12.5px;color:var(--ink-soft);line-height:1.55;max-width:300px;}
+
+  .services-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px 30px;}
+  .service{display:flex;gap:14px;}
+  .s-icon{
+    width:42px;height:42px;flex-shrink:0;border-radius:50%;
+    background:#e9d3c6;color:var(--maroon);
+    display:flex;align-items:center;justify-content:center;
+  }
+  .s-icon svg{width:18px;height:18px;}
+  .service h4{font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;margin-bottom:4px;color:var(--ink);}
+  .service p{font-size:12px;color:var(--ink-soft);line-height:1.5;}
+
+  /* ===== footer ===== */
+  footer{
+    background:var(--maroon-deep);
+    color:var(--cream);
+    padding:64px 0 46px;
+    margin-top:10px;
+  }
+  .footer-grid{
+    display:grid;
+    grid-template-columns:1.2fr 1fr 1fr;
+    gap:40px;
+  }
+  @media (max-width:760px){.footer-grid{grid-template-columns:1fr;gap:34px;}}
+
+  .footer-script{font-family:'Parisienne',cursive;font-size:32px;line-height:1.1;margin-bottom:18px;color:#f1ded1;}
+  footer .foot-sub{font-size:12px;letter-spacing:.05em;color:#d9c1b6;line-height:1.6;max-width:230px;}
+
+  .foot-h{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#e9d3c6;margin-bottom:20px;}
+  .foot-link{
+    display:flex;align-items:center;gap:12px;font-size:13px;color:var(--cream);
+    text-decoration:none;margin-bottom:16px;
+  }
+  .foot-link .ic{
+    width:26px;height:26px;border:1px solid #a9636b;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#f1ded1;
+  }
+  .foot-link:hover{color:#ffd9c2;}
+  .foot-link:hover .ic{border-color:#ffd9c2;}
+
+  .foot-note{
+    font-size:11.5px;color:#c7a79c;line-height:1.7;
+  }
+  .foot-note .dot{color:#ffb238;}
+
+  .bottom-line{
+    max-width:1000px;margin:46px auto 0;padding:20px 40px 0;
+    border-top:1px solid rgba(233,211,198,.2);
+    font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#c7a79c;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span><span class="spark">✦</span>ELECTRICAL ENGINEERING</span>
+    <span class="line"></span>
+    <span>2026</span>
+  </header>
+
+  <div class="masthead">
+    <h1 class="big-title">PORTFOLIO</h1>
+
+    <div class="hero-row">
+      <div class="hero-copy">
+        <div class="tagline-script">Built with</div>
+        <h2 class="tagline">CURRENT.<br>CIRCUITS.<br><span class="accent">CARE.</span></h2>
+        <p class="hero-desc">I'm an Electrical Engineering student who enjoys turning coursework into working hardware — from assistive devices to sensor-driven automation — while sharpening my programming and communication skills along the way.</p>
+        <div class="signature">Gayatri Pande</div>
+        <div class="sign-role">B.Tech Electrical Engineering · GHRCE</div>
+      </div>
+
+      <div class="portrait-arch">
+        <div class="arch">
+          <svg viewBox="0 0 100 100" fill="none">
+            <circle cx="50" cy="50" r="46" stroke="#5f1b22" stroke-width="1.2" opacity=".5"/>
+            <path d="M50 12v14M50 74v14M12 50h14M74 50h14" stroke="#5f1b22" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="50" cy="50" r="20" stroke="#5f1b22" stroke-width="1.6"/>
+            <text x="50" y="57" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="22" fill="#5f1b22">GP</text>
+          </svg>
+        </div>
+        <div class="badge">
+          <span class="spark2">✦</span>
+          <span>Hands-on<br>Engineering</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="rule">
+
+  <div class="section-label"><span class="spark">✦</span>SELECTED WORKS<span class="spark">✦</span></div>
+
+  <div class="works-grid">
+
+    <div class="work-card">
+      <div class="work-thumb">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M12 30V18a6 6 0 0 1 6-6h12a6 6 0 0 1 6 6v12" stroke="#e9d3c6" stroke-width="2"/>
+          <path d="M14 30h20v6a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4v-6Z" stroke="#f1ded1" stroke-width="2"/>
+          <path d="M20 18v6M28 18v6" stroke="#e9d3c6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="work-meta">
+        <div class="work-num-row"><span class="num">01</span><span class="tag">HARDWARE</span></div>
+        <h3>Prosthetic Hand <span class="arrow">→</span></h3>
+        <p>First-year assistive device project</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumb">
+        <svg viewBox="0 0 48 48" fill="none">
+          <rect x="10" y="12" width="28" height="24" rx="2" stroke="#e9d3c6" stroke-width="2"/>
+          <path d="M18 20l4 4-4 4M26 28h4" stroke="#f1ded1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M16 12V8M32 12V8M16 40v-4M32 40v-4" stroke="#e9d3c6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="work-meta">
+        <div class="work-num-row"><span class="num">02</span><span class="tag">ARDUINO</span></div>
+        <h3>Smart Dustbin <span class="arrow">→</span></h3>
+        <p>Minor project · human-application automation</p>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumb">
+        <svg viewBox="0 0 48 48" fill="none">
+          <path d="M25 4 8 26h10l-2 18 19-24H25l2-16Z" stroke="#f1ded1" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="work-meta">
+        <div class="work-num-row"><span class="num">03</span><span class="tag">HACKATHON</span></div>
+        <h3>PPS Hackathon <span class="arrow">→</span></h3>
+        <p>First-year competitive build sprint</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="col-h">My Process</div>
+      <div class="process-list">
+        <div class="p-item">
+          <div class="p-num">01</div>
+          <div class="p-text">
+            <h4>Learn</h4>
+            <p>Building core fundamentals in circuits, code, and electrical systems.</p>
+          </div>
+        </div>
+        <div class="p-item">
+          <div class="p-num">02</div>
+          <div class="p-text">
+            <h4>Design</h4>
+            <p>Planning components, wiring, and logic before touching hardware.</p>
+          </div>
+        </div>
+        <div class="p-item">
+          <div class="p-num">03</div>
+          <div class="p-text">
+            <h4>Build</h4>
+            <p>Assembling and programming the prototype, piece by piece.</p>
+          </div>
+        </div>
+        <div class="p-item">
+          <div class="p-num">04</div>
+          <div class="p-text">
+            <h4>Refine</h4>
+            <p>Testing, troubleshooting, and improving until it works reliably.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="col-h">Skills</div>
+      <div class="services-grid">
+        <div class="service">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3h8M12 3v6l-6 12h12L12 9"/></svg>
+          </div>
+          <div><h4>Python</h4><p>First programming language learned</p></div>
+        </div>
+        <div class="service">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M4 6h16M4 18h10"/></svg>
+          </div>
+          <div><h4>C &amp; C++</h4><p>Currently learning</p></div>
+        </div>
+        <div class="service">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h5"/></svg>
+          </div>
+          <div><h4>Arduino</h4><p>Sensor &amp; embedded prototyping</p></div>
+        </div>
+        <div class="service">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+          </div>
+          <div><h4>Electrical Systems</h4><p>Circuit design &amp; applied fundamentals</p></div>
+        </div>
+        <div class="service">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <div><h4>Communication</h4><p>Actively improving</p></div>
+        </div>
+        <div class="service">
+          <div class="s-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 2 2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>
+          </div>
+          <div><h4>Technical Growth</h4><p>Ongoing skill-building</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-script">Let's build<br>something.</div>
+        <p class="foot-sub">Open to conversations on electrical engineering, embedded projects, and hands-on builds.</p>
+      </div>
+
+      <div>
+        <div class="foot-h">Get In Touch</div>
+        <a class="foot-link" href="mailto:gayatripande537@gmail.com">
+          <span class="ic">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18v12H3z"/><path d="m3 7 9 6 9-6"/></svg>
+          </span>
+          gayatripande537@gmail.com
+        </a>
+        <a class="foot-link" href="tel:+917666582935">
+          <span class="ic">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L14 13l5 2v4a2 2 0 0 1-2 2C9.5 21 3 14.5 3 6a2 2 0 0 1 1-2Z"/></svg>
+          </span>
+          +91 76665 82935
+        </a>
+      </div>
+
+      <div>
+        <div class="foot-h">Currently</div>
+        <p class="foot-note"><span class="dot">●</span>&nbsp; B.Tech Electrical Engineering, GHRCE</p>
+        <p class="foot-note" style="margin-top:8px;"><span class="dot">●</span>&nbsp; Building: Smart Dustbin (Arduino)</p>
+      </div>
+    </div>
+
+    <div class="bottom-line">
+      <span>© 2026 Gayatri Pande</span>
+      <span>GHRCE · Electrical Engineering</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
